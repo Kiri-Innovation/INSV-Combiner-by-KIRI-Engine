@@ -1,19 +1,19 @@
 # KIRI INSV Combiner
 
-Combine the two lens files from one Insta360 recording into a single `.insv` for [KIRI Engine Web](https://www.kiriengine.app/webapp/). The app runs locally and copies both video streams without re-encoding. Your originals stay untouched.
+Combine paired Insta360 lens files into one INSV for [KIRI Engine Web](https://www.kiriengine.app/webapp/) without re-encoding. The app runs locally and leaves your originals untouched.
 
 > **Gaussian splat quality**  
 > Older Insta360 cameras may capture less detail and more noise than newer models, especially in low light. This can produce softer, less detailed Gaussian splats in KIRI Engine Web. The combiner preserves the recorded quality. It cannot recover detail the camera missed.
 
 ## Download
 
-If there are no published releases yet, you can [build the app from source](BUILD.md) or watch this repository for releases.
-
 1. Open [**Releases**](https://github.com/Kiri-Innovation/INSV-Combiner-by-KIRI-Engine/releases) and select the latest version.
 2. Under **Assets**, download the app ZIP for your operating system. You can skip the **Source code** downloads.
 3. On Windows, right-click the **Windows x64** ZIP, choose **Extract All**, then double-click the **KIRI INSV Combiner** `.exe` file in the extracted folder.
 
-The app runs without installing Python or FFmpeg. Only download it from the KIRI Innovations release page. Windows may display a security warning for unsigned builds.
+The downloaded app runs without installing Python or FFmpeg. Windows may display a security warning for unsigned builds.
+
+You can also [build the app from source](BUILD.md).
 
 ![KIRI INSV Combiner showing a matched pair and the two output modes](docs/combiner.png)
 
@@ -49,14 +49,16 @@ If your camera already produces one INSV, skip the combiner. The app cannot join
 
 | Mode | What it does | Default folder |
 | --- | --- | --- |
-| **Insta360 Studio · X5 tag** (default) | Labels the copy as an X5 so Studio can open it as one file. The original lens calibration stays intact. | `Combined - Studio` |
-| **Original camera metadata** | Keeps the real camera model and camera metadata unchanged. Studio may ask for a second file. | `Combined` |
+| **Insta360 Studio · X5 tag** (default) | Labels the copy as an X5 to help Insta360 Studio open it as a single file. The original lens calibration stays intact. | `Combined - Studio` |
+| **Original camera metadata** | Keeps the real camera model and camera metadata unchanged. Insta360 Studio may ask for a second file. | `Combined` |
 
-Both modes can be used with KIRI Engine. The X5 tag is an experimental Studio workaround. It does not improve image quality, and Studio may interpret the calibration differently. Check the stitching if you use Studio.
+Both modes work with KIRI Engine Web. The X5 tag is an experimental workaround for Insta360 Studio. It does not improve image quality. Check the stitching after import because Insta360 Studio may interpret the lens calibration differently.
 
 ## Getting a better splat
 
-Move the camera steadily around a still subject in good light. Capture it from different positions so KIRI Engine can estimate depth. Turning in place gives very little depth information. See [KIRI Engine’s 360° video guide](https://www.kiriengine.app/blog/kiri-engine-4.4-release) for upload guidance.
+Move the camera steadily around a still subject in good light. Capture it from different positions so KIRI Engine can estimate depth. Turning in place gives very little depth information.
+
+Watch the KIRI Engine tutorial [How to Turn 360 Video Into Gaussian Splatting](https://youtu.be/H58JnTStfT8?si=v_ripk21kQa37R6m).
 
 ## Development and license
 
