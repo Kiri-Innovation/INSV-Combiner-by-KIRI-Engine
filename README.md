@@ -7,13 +7,20 @@ Combine paired Insta360 lens files into one INSV for [KIRI Engine Web](https://w
 
 ## Download
 
-1. Open [**Releases**](https://github.com/Kiri-Innovation/INSV-Combiner-by-KIRI-Engine/releases) and select the latest version.
-2. Under **Assets**, download the app ZIP for your operating system. You can skip the **Source code** downloads.
-3. On Windows, right-click the **Windows x64** ZIP, choose **Extract All**, then double-click the **KIRI INSV Combiner** `.exe` file in the extracted folder.
+Open [**Releases**](https://github.com/Kiri-Innovation/INSV-Combiner-by-KIRI-Engine/releases) and select the latest version. Under **Assets**, choose the app ZIP for your computer. You can skip the **Source code** downloads.
 
-The downloaded app runs without installing Python or FFmpeg. Windows may display a security warning for unsigned builds.
+| Computer | How to open the app |
+| --- | --- |
+| **Windows x64** | Right-click the Windows ZIP, choose **Extract All**, then double-click the **KIRI INSV Combiner** `.exe` in the extracted folder. |
+| **Mac with Apple Silicon (M-series)** | Double-click the macOS ZIP in Finder, then drag **KIRI INSV Combiner** into **Applications**. This download does not run on Intel Macs. |
 
-You can also [build the app from source](BUILD.md).
+The downloaded app runs without installing Python or FFmpeg. You can also [build the app from source](BUILD.md).
+
+### Before you open the app
+
+- **Windows** may show a security warning because the executable is unsigned.
+- **macOS** may block the app because it has no Apple Developer ID signature or notarization. See [Apple’s guidance on opening downloaded apps](https://support.apple.com/en-us/102445).
+- **Mac version number** — Finder may show `0.0.0`. Check the top-right corner of the app window for the actual version.
 
 ![KIRI INSV Combiner showing a matched pair and the two output modes](docs/combiner.png)
 
