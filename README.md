@@ -6,6 +6,8 @@ Combine paired Insta360 lens files into one INSV for [KIRI Engine Web](https://w
 
 **No installation required. No uploads.** Your browser combines the files locally on your device and leaves the originals untouched.
 
+[![Open KIRI INSV Combiner in your browser. The preview shows where to drop both lens files and choose an output mode.](docs/combiner-web.png)](https://kiri-insv-combiner-web.pages.dev/)
+
 Working with a large recording? You can also [**download the desktop app for Windows or macOS**](https://github.com/Kiri-Innovation/INSV-Combiner-by-KIRI-Engine/releases).
 
 > **Gaussian splat quality**
