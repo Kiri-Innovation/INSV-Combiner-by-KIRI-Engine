@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 132" fill="none">
+  <defs>
+    <radialGradient id="silver" cx="32%" cy="25%" r="76%">
+      <stop stop-color="#a6b2c2" stop-opacity=".23"/><stop offset=".73" stop-color="#86939d" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#a6b2c2" stop-opacity=".15"/>
+    </radialGradient>
+    <radialGradient id="lime" cx="60%" cy="23%" r="80%">
+      <stop stop-color="#d8ff75" stop-opacity=".24"/><stop offset=".7" stop-color="#95d829" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#c6fa44" stop-opacity=".23"/>
+    </radialGradient>
+    <g id="mesh" stroke="currentColor" stroke-width=".85">
+      <circle r="54" stroke-width="1.35"/>
+      <g opacity=".88">
+        <path d="M0-54V54M-54 0H54"/>
+        <ellipse rx="14" ry="54"/><ellipse rx="27" ry="54"/>
+        <ellipse rx="38.2" ry="54"/><ellipse rx="46.77" ry="54"/><ellipse rx="52.16" ry="54"/>
+        <path id="parallels" d="M-52.2-13.9Q0-4 52.2-13.9M-46.8-27Q0-9 46.8-27M-38.2-38.2Q0-16 38.2-38.2M-27-46.8Q0-25 27-46.8M-14-52.2Q0-37 14-52.2"/>
+        <use href="#parallels" transform="scale(1 -1)"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M12 66h416" stroke="#7e8b82" stroke-opacity=".55" stroke-dasharray="2 5"/>
+  <g transform="translate(178 66) rotate(-27)" color="#b7c1c9">
+    <circle r="54" fill="#14181b"/><circle r="54" fill="url(#silver)"/>
+    <use href="#mesh"/>
+  </g>
+  <g transform="translate(262 66) rotate(27)" color="#c6f247">
+    <circle r="54" fill="#151b12" opacity=".64"/><circle r="54" fill="url(#lime)"/>
+    <use href="#mesh"/>
+  </g>
+  <g stroke="#7c8884" stroke-width="1.25">
+    <path d="M108 14h8m-4-4v8m-4 100h8m-4-4v8M324 14h8m-4-4v8m-4 100h8m-4-4v8"/>
+  </g>
+  <g font-family="ui-monospace,monospace" font-size="14" text-anchor="middle">
+    <rect x="40" y="53" width="40" height="26" rx="6" fill="#1a1e20" stroke="#444c50"/>
+    <text x="60" y="71" fill="#d4dbdf">00</text>
+    <rect x="360" y="53" width="40" height="26" rx="6" fill="#202818" stroke="#526735"/>
+    <text x="380" y="71" fill="#cbf551">10</text>
+  </g>
+</svg>

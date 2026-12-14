@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0f10">
+  <meta name="description" content="Combine two Insta360 lens files into one INSV in your browser without re-encoding or uploading your footage.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>INSV Combiner · KIRI Engine</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><path d="M9 22v-3.5c-3.8 1.2-4.3-1.4-4.3-1.4-.6-1.5-1.7-2-1.7-2m12 7v-4c0-1.1-.2-1.7-.9-2.3 3-.3 6.2-1.4 6.2-6.7 0-1.5-.5-2.6-1.4-3.6.2-.6.6-1.8-.1-3.5-1.7 0-3.2.9-4 1.4a13.5 13.5 0 0 0-5.6 0C8.4 2.9 6.9 2 5.2 2c-.7 1.7-.3 2.9-.1 3.5a5.2 5.2 0 0 0-1.4 3.6c0 5.3 3.2 6.4 6.2 6.7-.7.6-.9 1.2-.9 2.3v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 4.9 3.7 8.7 8.5 11 4.8-2.3 8.5-6.1 8.5-11V5.5L12 2Z"/><path d="m8.5 11.5 2.4 2.4 4.8-5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V5a1.5 1.5 0 0 1 1.5-1.5H9l3 3h7.5A1.5 1.5 0 0 1 21 8v2M3 19l2.8-8a1.5 1.5 0 0 1 1.4-1h13.3a1.5 1.5 0 0 1 1.4 2l-2.4 7a2 2 0 0 1-2 1.5h-13A1.5 1.5 0 0 1 3 19Z"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="4"/><circle cx="12" cy="9" r="4"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+  <header>
+    <nav>
+      <div class="brand"><img src="./assets/mark.svg" alt="" width="32" height="32">KIRI INSV Combiner</div>
+      <button class="quiet" id="guide-open" aria-haspopup="dialog"><svg><use href="#i-book"/></svg>User guide</button>
+      <span class="rule"></span>
+      <a class="quiet" href="https://github.com/Kiri-Innovation/INSV-Combiner-by-KIRI-Engine" target="_blank" rel="noopener noreferrer" aria-label="Original project on GitHub"><svg><use href="#i-git"/></svg><span>GitHub</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>INSV Combiner</h1>
+        <p>Combine two Insta360 lens files into one INSV without re-encoding.</p>
+      </div>
+      <div class="privacy"><svg><use href="#i-shield"/></svg>Local processing · No uploads</div>
+    </section>
+
+    <input id="input" type="file" accept=".insv" multiple hidden>
+    <section id="drop" aria-label="Original lens files">
+      <div id="empty">
+        <img class="pair-art" src="./assets/pair.svg" alt="" draggable="false">
+        <h2>Drop your INSV files here</h2>
+        <p>Pair the <code>_00_</code> and <code>_10_</code> files from the same recording.</p>
+        <button class="primary" id="browse"><svg><use href="#i-folder"/></svg>Choose files</button>
+      </div>
+      <div id="loaded" hidden>
+        <div class="files-head">
+          <h2 id="camera"></h2>
+          <button class="quiet" id="clear">Clear all</button>
+        </div>
+        <div id="rows"></div>
+        <div id="details"></div>
+      </div>
+    </section>
+    <div id="error" role="alert" hidden></div>
+
+    <fieldset id="modes">
+      <legend>Output mode</legend>
+      <div class="options">
+        <label>
+          <input id="studio" type="radio" name="mode" value="studio" checked>
+          <span>
+            <strong>Insta360 Studio <span class="badge">X5 tag</span></strong>
+            <small>An experimental X5 tag helps Studio open a single file. Stitching may vary.</small>
+          </span>
+        </label>
+        <label>
+          <input id="original" type="radio" name="mode" value="original">
+          <span>
+            <strong>Original camera metadata</strong>
+            <small>Keep the recorded camera model and metadata. Studio may ask for a second file.</small>
+          </span>
+        </label>
+      </div>
+      <p class="note" id="unsupported" hidden>The X5 tag requires recognized X3 or ONE RS metadata. This pair will keep its original metadata.</p>
+    </fieldset>
+    <div class="actions">
+      <div class="feedback" role="status" aria-live="polite">
+        <div class="status-line">
+          <svg id="status-icon"><use href="#i-camera"/></svg>
+          <span id="status">Supports dual-file recordings from Insta360 X3 and ONE RS</span>
+          <span id="percent"></span>
+        </div>
+        <progress id="progress" max="1" hidden aria-label="Combination progress"></progress>
+        <span id="output" hidden></span>
+      </div>
+      <button id="merge" class="primary" disabled><svg><use href="#i-merge"/></svg>Combine files</button>
+      <button id="cancel" class="secondary" hidden>Cancel</button>
+      <a id="download" class="primary" hidden><svg><use href="#i-download"/></svg>Download INSV</a>
+    </div>
+    <noscript>Enable JavaScript to combine files in your browser.</noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="files-head">
+      <h2 id="guide-title">User guide</h2>
+      <button class="quiet" id="guide-close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <h3>Choose a matching pair</h3>
+    <p>Select both originals together or add one at a time. Only the lens numbers should differ in their names.</p>
+    <div class="sample"><code>VID_20240101_120000_<b>00</b>_001.insv</code><br><code>VID_20240101_120000_<b>10</b>_001.insv</code></div>
+    <p>Use two lens files from one recording. Consecutive clips and LRV previews are unsupported. If your camera already saved one INSV, you can skip this step.</p>
+    <h3>Choose an output mode</h3>
+    <p>Both modes preserve the encoded footage and lens calibration. The experimental X5 tag works with recognized X3 and ONE RS metadata. Check the stitching after importing into Studio.</p>
+    <h3>Combine and download</h3>
+    <p>Allow at least as much free space as both originals combined. The browser verifies the result before download. Keep this tab open and both originals accessible until the download finishes.</p>
+    <p>If the browser runs out of resources on a large recording, try the <a href="https://github.com/Kiri-Innovation/INSV-Combiner-by-KIRI-Engine/releases" target="_blank" rel="noopener noreferrer">desktop app</a>. To create a Gaussian splat, upload only the combined file to <a href="https://www.kiriengine.app/webapp/" target="_blank" rel="noopener noreferrer">KIRI Engine Web</a>.</p>
+  </dialog>
+</body>
+</html>
